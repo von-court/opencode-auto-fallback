@@ -79,6 +79,11 @@ export const CONTINUATION_VERIFY_POLL_INTERVAL_MS = 1_000;
 export const CONTINUATION_OBSERVE_TIMEOUT_MS = 2_000;
 
 export const LARGE_CONTEXT_CONTINUATION = "Continue";
+/** Sent after a provider error made the plugin retry or switch models. A bare "Continue" on a session's
+ *  first turn reads as "start working": an agent ran its session routine and picked up tasks on its own
+ *  (von-court fork, 2026-12-02). This asks only for the answer that failed. */
+export const FALLBACK_CONTINUATION =
+  "Your previous reply failed with a provider error and was not delivered. Answer my last message now. Start nothing else.";
 export const RETURN_CONTINUATION =
   "If there is remaining work from the previous task, continue it. Otherwise, provide a summary of what was completed.";
 

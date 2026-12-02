@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { FALLBACK_CONTINUATION } from "@/config/constants";
 import { SUBAGENT_IDLE_POLL_INTERVAL_MS, SUBAGENT_IDLE_TIMEOUT_MS } from "@/config/constants";
 import type { FallbackConfig } from "@/config/types";
 import { fallbackToModel, handleImmediate, handleRetry, tryFallbackChain } from "@/core/fallback";
@@ -315,7 +316,9 @@ describe("fallbackToModel", () => {
         body: expect.objectContaining({
           model: { providerID: "openai", modelID: "gpt-5.4" },
           agent: "oracle",
-          parts: [expect.objectContaining({ type: "text", synthetic: true, text: "Continue" })],
+          parts: [
+            expect.objectContaining({ type: "text", synthetic: true, text: FALLBACK_CONTINUATION }),
+          ],
         }),
       }),
     );

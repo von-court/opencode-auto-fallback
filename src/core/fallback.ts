@@ -1,5 +1,5 @@
 import { getFallbackChain } from "@/config/config";
-import { BACKOFF_BASE_MS, LARGE_CONTEXT_CONTINUATION } from "@/config/constants";
+import { BACKOFF_BASE_MS, FALLBACK_CONTINUATION } from "@/config/constants";
 import type { FallbackConfig, FallbackModel } from "@/config/types";
 import {
   deleteLargeContextPhase,
@@ -52,7 +52,7 @@ export async function fallbackToModel(
       );
     }
 
-    const parts = [buildSyntheticContinuationPart(LARGE_CONTEXT_CONTINUATION)];
+    const parts = [buildSyntheticContinuationPart(FALLBACK_CONTINUATION)];
 
     await context.client.session.prompt({
       path: { id: sessionID },
@@ -114,7 +114,7 @@ export async function handlePrefillNotSupportedRetry(
     await context.client.session.prompt({
       path: { id: sessionID },
       body: {
-        parts: [buildSyntheticContinuationPart(LARGE_CONTEXT_CONTINUATION)],
+        parts: [buildSyntheticContinuationPart(FALLBACK_CONTINUATION)],
       },
     });
     return "retried";

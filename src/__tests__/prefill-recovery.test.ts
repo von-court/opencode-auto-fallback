@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { FALLBACK_CONTINUATION } from "@/config/constants";
 import { isPrefillNotSupportedError } from "@/core/decision";
 import { handlePrefillNotSupportedRetry } from "@/core/fallback";
 import {
@@ -94,7 +95,7 @@ describe("handlePrefillNotSupportedRetry", () => {
 
     const agentCall = prompt.mock.calls.find((c) => c[0]?.body?.noReply !== true);
     expect(agentCall).toBeDefined();
-    expect(agentCall?.[0]?.body?.parts?.[0]?.text).toBe("Continue");
+    expect(agentCall?.[0]?.body?.parts?.[0]?.text).toBe(FALLBACK_CONTINUATION);
     expect(agentCall?.[0]?.body?.parts?.[0]?.synthetic).toBe(true);
     expect(agentCall?.[0]?.body?.model).toBeUndefined();
   });

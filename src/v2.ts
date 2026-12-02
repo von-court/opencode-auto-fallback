@@ -23,7 +23,7 @@
  */
 
 import { getFallbackChain, getRegisteredAgentNames, loadConfig } from "@/config/config";
-import { BACKOFF_BASE_MS, LARGE_CONTEXT_CONTINUATION } from "@/config/constants";
+import { BACKOFF_BASE_MS, FALLBACK_CONTINUATION } from "@/config/constants";
 import type { FallbackConfig, FallbackModel } from "@/config/types";
 import { classifyError, isPermanentRateLimitMessage } from "@/core/decision";
 import {
@@ -285,7 +285,7 @@ async function applyFallbackModel(
         ? { id: model.modelID, providerID: model.providerID, variant: model.variant }
         : { id: model.modelID, providerID: model.providerID };
     await ctx.session.switchModel({ sessionID, model: modelRef });
-    await ctx.session.prompt({ sessionID, text: LARGE_CONTEXT_CONTINUATION });
+    await ctx.session.prompt({ sessionID, text: FALLBACK_CONTINUATION });
     await logger.info("V2 fallback switched model", {
       sessionID,
       model: formatModelKey(model),
